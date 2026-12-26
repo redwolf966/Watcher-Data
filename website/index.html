@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Watcher Data · Middle East streaming catalogs</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="currentColor"/>
+          <path d="M6 20Q20 2 34 20Q20 38 6 20Z" stroke="#b3f1cc" stroke-width="2.5"/>
+          <circle cx="20" cy="20" r="5" fill="#b3f1cc" stroke="none"/>
+        </svg>Watcher Data
+      </a>
+      <nav aria-label="Main">
+        <a href="#catalogs">Catalogs</a>
+        <a href="#search">Search</a>
+        <a href="#changes">Changes</a>
+        <a href="#downloads">Downloads</a>
+      </nav>
+      <a href="#docs" class="outlined">Docs <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero">
+      <div>
+        <p class="label">Middle East &nbsp; / &nbsp; Private preview</p>
+        <h1>Streaming catalogs</h1>
+        <p id="date" role="status">Reading snapshot…</p>
+        <dl id="totals"></dl>
+      </div>
+      <figure hidden id="chart">
+        <svg viewBox="0 0 110 110" aria-hidden="true" id="rings"></svg>
+        <figcaption><b>Share of titles</b><ul id="legend"></ul></figcaption>
+      </figure>
+    </section>
+    <div id="data" hidden>
+      <section id="search">
+        <h2 class="sr">Search catalogs</h2>
+        <div class="filters">
+          <label class="input">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" dir="auto" aria-label="Title in any language or provider ID" placeholder="Title or provider ID" id="term" autocomplete="off">
+          </label>
+          <select aria-label="Search by provider" id="provider"><option value="">All providers</option></select>
+          <button type="button" id="reset" hidden>Clear</button>
+        </div>
+        <p id="status" role="status"></p>
+        <ul id="results"></ul>
+        <button id="more" hidden>Show more</button>
+      </section>
+      <section id="catalogs">
+        <div class="heading"><h2>Provider catalogs</h2><a href="#quality">How to read the data ↓</a></div>
+        <div class="panel">
+          <table id="stats" aria-label="Catalog counts and freshness">
+            <thead><tr><th>Provider</th><th>Titles</th><th>Movies</th><th>Series</th><th>Seasons</th><th>Episodes</th><th>Title locales</th><th>Freshness</th><th><span class="sr">Files</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p>Counts include historical records. Episodes count associations with their owners. The same title or episode can appear more than once.</p>
+      </section>
+      <div class="split">
+        <section id="changes">
+          <h2>Recent changes</h2>
+          <div class="panel">
+            <table aria-label="Changes per provider release">
+              <thead><tr><th>Provider</th><th>Added</th><th>Updated</th><th>Delisted</th><th>Restored</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p>The first snapshot counts every record as added. Later snapshots compare against the previous provider release. Delisted records stay in the catalog.</p>
+        </section>
+        <section id="quality">
+          <h2>Data quality</h2>
+          <details open>
+            <summary>Freshness</summary>
+            <p>Verified refers to the reported refresh scope. Partial means some information may be older. Retained data comes from a previous snapshot. Unknown means there is no freshness assessment.</p>
+          </details>
+          <details>
+            <summary>Title languages and tracks</summary>
+            <p>Title locales describe translated names. Check audio and subtitles separately for each episode. An unknown track list differs from a confirmed empty list.</p>
+          </details>
+          <details>
+            <summary>Coverage and identity</summary>
+            <p>A validated file can still contain incomplete series. Check coverage and availability in the full data. Use provider IDs with their owners. Prime Video may list seasons as separate titles.</p>
+          </details>
+        </section>
+      </div>
+      <section id="downloads">
+        <div class="heading"><h2>Downloads</h2><select id="filesFor" aria-label="Download provider"></select></div>
+        <p id="version"></p>
+        <ul id="files" class="panel"></ul>
+        <p id="access"></p>
+      </section>
+    </div>
+    <section id="docs">
+      <h2>Documentation</h2>
+      <div class="links">
+        <a href="../README.md">Getting started ↗</a>
+        <a href="../docs/data-dictionary.md">Data dictionary ↗</a>
+        <a href="../manifest.json">Snapshot manifest ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Watcher Data <a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

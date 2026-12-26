@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watcher Data replacement event",
+  "type": "object",
+  "required": [
+    "id",
+    "op",
+    "record"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "op": {
+      "enum": [
+        "added",
+        "updated",
+        "delisted",
+        "restored"
+      ]
+    },
+    "record": {
+      "$ref": "title.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

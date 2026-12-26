@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watcher Data index row or repository index array",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/row"
+    },
+    {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    }
+  ],
+  "$defs": {
+    "row": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "titles",
+        "year",
+        "episodeCount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titles": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z]{2,3}$": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "year": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "episodeCount": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

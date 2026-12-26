@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watcher Data full work",
+  "allOf": [
+    {
+      "$ref": "#/$defs/metadata"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "titles",
+    "year",
+    "episodeCount",
+    "platform",
+    "region",
+    "completeness",
+    "seasons"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "titles": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z]{2,3}$": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "year": {
+      "type": [
+        "integer",
+        "string",
+        "null"
+      ]
+    },
+    "episodeCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "platform": {
+      "enum": [
+        "netflix",
+        "amazon",
+        "shahid",
+        "starzplay",
+        "tod"
+      ]
+    },
+    "region": {
+      "const": "Middle East"
+    },
+    "completeness": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "seasons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/season"
+      }
+    },
+    "episodeTombstones": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/history"
+      }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "audioKnown",
+        "subtitlesKnown",
+        "tracksStatus",
+        "tracksScope"
+      ],
+      "properties": {
+        "audioKnown": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "subtitlesKnown": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "tracksStatus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tracksScope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titles": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-z]{2,3}$": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "audio": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "subtitles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "audioVariants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "subtitlesVariants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/track"
+          }
+        },
+        "availability": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "listed": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "lastRefreshFailed": {
+          "type": [
+            "string",
+            "object",
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "track": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "season": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "number",
+        "episodes"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "number": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "episodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/episode"
+          }
+        }
+      }
+    },
+    "episode": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "seasonId",
+        "seasonNumber",
+        "n"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seasonId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seasonNumber": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "history": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/metadata"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "seasonNumber",
+        "n"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seasonId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seasonNumber": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

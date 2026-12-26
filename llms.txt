@@ -1,0 +1,27 @@
+# Watcher Data
+
+> Private Middle East streaming catalog metadata. Use the release manifest to select a platform version and verify its assets. Preserve native IDs as strings and retain owner context.
+
+## Start here
+
+- [Manifest](manifest.json) lists platform versions, freshness, counts and checksums.
+- [Reader](tools/README.md) downloads, verifies, synchronizes, searches and rolls back.
+- [Dictionary](docs/data-dictionary.md) explains identifiers, records and SQLite.
+- [AI integration](docs/ai-integration.md) covers retrieval, provenance and safe handling.
+- [Quality](docs/quality.md) separates availability, coverage and freshness.
+- [Usage](DATA-USAGE.md) describes access boundaries.
+
+## Schemas
+
+- [Release](schemas/manifest.schema.json)
+- [Index](schemas/index.schema.json)
+- [Work](schemas/title.schema.json)
+- [Change](schemas/change.schema.json)
+
+## Catalog indexes
+
+- [Netflix](platforms/netflix/index.json)
+- [Prime Video](platforms/amazon/index.json)
+- [Shahid](platforms/shahid/index.json)
+- [StarzPlay](platforms/starzplay/index.json)
+- [TOD](platforms/tod/index.json)

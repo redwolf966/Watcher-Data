@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watcher Data release manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "repository",
+    "version",
+    "previousVersion",
+    "publishedAt",
+    "platforms"
+  ],
+  "properties": {
+    "templateSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "repository": {
+      "const": "redwolf966/Watcher-Data"
+    },
+    "version": {
+      "$ref": "#/$defs/tag"
+    },
+    "previousVersion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/tag"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "publishedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "platforms": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "netflix",
+          "amazon",
+          "shahid",
+          "starzplay",
+          "tod"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/catalog"
+      }
+    }
+  },
+  "$defs": {
+    "tag": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "bytes",
+        "sha256",
+        "contentSha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^watcher-[a-z]+-(?:(?:full|index|changes)\\.jsonl|data\\.db)\\.gz$"
+        },
+        "version": {
+          "$ref": "#/$defs/tag"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "required": [
+        "version",
+        "baseVersion",
+        "titles",
+        "movies",
+        "series",
+        "seasons",
+        "episodes",
+        "languages",
+        "freshness",
+        "verifiedAt",
+        "lastRunAt",
+        "changes",
+        "files"
+      ],
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/tag"
+        },
+        "baseVersion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tag"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "titles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "movies": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "series": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seasons": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "episodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "freshness": {
+          "enum": [
+            "verified",
+            "partial",
+            "unknown",
+            "retained"
+          ]
+        },
+        "verifiedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastRunAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "changes": {
+          "type": "object",
+          "required": [
+            "added",
+            "updated",
+            "delisted",
+            "restored"
+          ],
+          "properties": {
+            "added": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "updated": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "delisted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "restored": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "files": {
+          "type": "object",
+          "required": [
+            "full",
+            "sqlite",
+            "index"
+          ],
+          "properties": {
+            "full": {
+              "$ref": "#/$defs/asset"
+            },
+            "sqlite": {
+              "$ref": "#/$defs/asset"
+            },
+            "index": {
+              "$ref": "#/$defs/asset"
+            },
+            "changes": {
+              "$ref": "#/$defs/asset"
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "baseVersion": {
+            "type": "string"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "required": [
+              "changes"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
