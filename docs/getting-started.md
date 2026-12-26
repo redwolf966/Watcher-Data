@@ -4,7 +4,7 @@ Choose a key from `netflix`, `amazon`, `shahid`, `starzplay` or `tod`. For brows
 
 ## Get a local copy
 
-Run commands at the repository root. Provide `GITHUB_TOKEN` through your environment with read access to repository contents.
+Run commands at the repository root. Public releases require no credentials. Leave `GITHUB_TOKEN` unset for anonymous access. For restricted releases, supply it through your environment with read access to repository contents.
 
 ```sh
 python3 tools/watcher.py sync shahid

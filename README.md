@@ -1,8 +1,24 @@
 # Watcher Data
 
-A private collection of streaming catalog metadata for the Middle East. Explore localized titles, seasons, episodes, audio and subtitle observations from Netflix, Prime Video, Shahid, StarzPlay and TOD.
+Explore Middle East streaming catalogs from Netflix, Prime Video, Shahid, StarzPlay and TOD. Search titles across languages, trace seasons and episodes by their original numbers, and check which audio and subtitle tracks were observed.
 
 [Current manifest](manifest.json) · [Statistics](statistics.json) · [Releases](https://github.com/redwolf966/Watcher-Data/releases) · [Getting started](docs/getting-started.md) · [Data dictionary](docs/data-dictionary.md)
+
+## Coverage
+
+The [snapshot statistics](statistics.json) show how many titles, movies, series, seasons and episode associations each platform contributes. Counts include historical listings and multiple editions. The same work can appear on more than one platform.
+
+Full records can include localized descriptions, cast and crew, genres, release and production dates, availability history and track variants. Coverage varies by provider and work. Check the [quality guide](docs/quality.md) before interpreting an absent translation or a partial season.
+
+## Browse in a web browser
+
+To search across the five catalogs, serve a clean checkout from its root with Python 3.12. Run this command inside the checkout, then open [the local catalog](http://127.0.0.1:8765/website/).
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Search runs in the browser using the supplied indexes. Downloads link to the matching release on GitHub. Stop the server with Ctrl+C.
 
 ## Find a title
 
@@ -10,14 +26,14 @@ For a quick lookup, open a platform index. Each index is a JSON array containing
 
 [Netflix](platforms/netflix/index.json) · [Prime Video](platforms/amazon/index.json) · [Shahid](platforms/shahid/index.json) · [StarzPlay](platforms/starzplay/index.json) · [TOD](platforms/tod/index.json)
 
-For a complete record, run the [reader](tools/README.md) from this directory with Python 3.12 on a POSIX filesystem. Set `GITHUB_TOKEN` in your environment with read access to repository contents.
+For a complete record, run the [reader](tools/README.md) from this directory with Python 3.12 on a POSIX filesystem. Public releases work without credentials. For restricted releases, set `GITHUB_TOKEN` in your environment with read access to repository contents.
 
 ```sh
 python3 tools/watcher.py sync netflix
 python3 tools/watcher.py search netflix --title "moon" --limit 3
 ```
 
-Replace `netflix` with any platform key above. Search emits one full JSON object per match. For offline use, pass `--manifest PATH` to sync with the corresponding assets on disk.
+Choose `netflix`, `amazon`, `shahid`, `starzplay` or `tod`. Search emits one full JSON object per match. For offline use, pass `--manifest PATH` to sync with the corresponding assets on disk.
 
 ## Choose a download
 

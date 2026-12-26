@@ -1,6 +1,6 @@
 # Data usage
 
-Use this private collection for authorized catalog search, comparison and analysis. Limit access to approved readers. Obtain permission before sharing records, derived indexes or embeddings outside that scope.
+Use the collection for catalog search, comparison and analysis. Check the permissions applicable to your use before sharing extracts, derived indexes or embeddings.
 
 The collection contains metadata. It provides no media files, playback credentials or entitlement checks. A subtitle observation describes a language or variant. It does not contain subtitle dialogue.
 

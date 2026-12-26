@@ -1,11 +1,12 @@
 # Watcher Data
 
-> Private Middle East streaming catalog metadata. Use the release manifest to select a platform version and verify its assets. Preserve native IDs as strings and retain owner context.
+> Middle East streaming catalog metadata covering localized titles, credits, seasons, episodes, availability, audio and subtitle observations. Use the release manifest to select a platform version and verify its assets. Preserve native IDs as strings and retain owner context.
 
 ## Start here
 
 - [Manifest](manifest.json) lists platform versions, freshness, counts and checksums.
-- [Reader](tools/README.md) downloads, verifies, synchronizes, searches and rolls back.
+- [Statistics](statistics.json) reports work counts, season counts and episode associations by platform.
+- [Reader](tools/README.md) downloads, verifies, synchronizes, searches and rolls back. Public releases support anonymous downloads.
 - [Dictionary](docs/data-dictionary.md) explains identifiers, records and SQLite.
 - [AI integration](docs/ai-integration.md) covers retrieval, provenance and safe handling.
 - [Quality](docs/quality.md) separates availability, coverage and freshness.

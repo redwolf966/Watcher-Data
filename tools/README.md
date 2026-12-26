@@ -2,7 +2,9 @@
 
 Run these commands from the repository root with Python 3.12 on a POSIX filesystem that supports advisory locks and symbolic links. The tool uses the standard library.
 
-Set `GITHUB_TOKEN` in the process environment with read access to the repository contents. Keep credentials out of command arguments and files. The default source is the latest GitHub release. Use `--tag TAG` to pin a release. For offline use, supply `--manifest PATH` instead. Assets must sit beside that manifest or in a sibling directory named for the asset version. Only use manifests from a trusted source. Checksums detect damage but cannot authenticate the manifest.
+Leave `GITHUB_TOKEN` unset for anonymous downloads of public releases. For restricted releases, supply a token with repository contents read access in the process environment. Keep credentials out of command arguments and files. The reader sends the token only on direct API requests and drops it on redirects.
+
+The default source is the latest GitHub release. Use `--tag TAG` to pin a release. For offline use, supply `--manifest PATH` instead. Assets must sit beside that manifest or in a sibling directory named for the asset version. Only use manifests from a trusted source. Checksums detect damage but cannot authenticate the manifest.
 
 ## Download one asset
 

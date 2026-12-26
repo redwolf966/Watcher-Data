@@ -1,6 +1,6 @@
 # Security
 
-Use a read-only credential scoped to this repository. Supply it through `GITHUB_TOKEN` in the environment. Keep it out of commands, browser code, logs, prompts and files.
+Public downloads work without authentication. For restricted access, use a read-only credential scoped to this repository. The reader sends `GITHUB_TOKEN` from the environment only on direct GitHub API requests. It follows HTTPS redirects without that header. Keep credentials out of commands, browser code, logs, prompts and files.
 
 Obtain the manifest from a trusted release. Validate the compressed byte size and SHA-256 digest before unpacking. Validate the uncompressed content digest before activation. A checksum only protects against changes relative to that manifest.
 

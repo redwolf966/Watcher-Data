@@ -8,7 +8,7 @@ const names = {
   tod: ["TOD", "T", "#ff9681"]
 };
 const formats = {full:"Full catalog", index:"Title index", sqlite:"SQLite database", changes:"Change log"};
-const local = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+let local = false;
 const number = n => Number.isSafeInteger(n) ? n.toLocaleString("en-US") : "—";
 const date = value => value && Number.isFinite(Date.parse(value)) ?
   new Date(value).toLocaleDateString("en-GB", {timeZone:"UTC", day:"numeric", month:"short", year:"numeric"}) : "Unknown date";
@@ -27,6 +27,7 @@ function svg(tag, attrs) {
 async function json(path) {
   const response = await fetch(path, {cache:"no-store"});
   if (!response.ok) throw new Error("Unavailable");
+  if (path === "../manifest.json") local = response.headers.get("X-Watcher-Downloads") === "local";
   return response.json();
 }
 let platforms, keys;
@@ -93,7 +94,7 @@ function downloads() {
   const p = platforms[$("#filesFor").value];
   $("#version").textContent = "Version " + p.version + " · Last verification · " + date(p.verifiedAt);
   $("#files").replaceChildren();
-  $("#access").textContent = local ? "Files are served from this local preview." : "Private release downloads require repository access.";
+  $("#access").textContent = local ? "Files are served from this local preview." : "Downloads use the verified version of each file on GitHub Releases.";
   for (const [key,label] of Object.entries(formats)) {
     const file = p.files[key];
     if (!file) continue;
@@ -105,7 +106,8 @@ function downloads() {
     if ([file.name,file.version].every(part => typeof part === "string" && /^[a-z0-9][a-z0-9._-]*$/i.test(part))) {
       button.href = local ? "../downloads/"+file.name :
         "https://github.com/redwolf966/Watcher-Data/releases/download/"+file.version+"/"+file.name;
-      button.download = file.name;
+      if (local) button.download = file.name;
+      button.rel = "noreferrer";
       li.append(info,button);
     } else li.append(info,el("span","Unavailable"));
     $("#files").append(li);
@@ -185,6 +187,7 @@ function search() {
 }
 async function start() {
   const doc = await json("../manifest.json");
+  if (doc.repository !== "redwolf966/Watcher-Data") throw new Error("Unexpected catalog");
   if (doc.schemaVersion !== 1) throw new Error("Unsupported schema");
   platforms = doc.platforms;
   keys = Object.keys(names).filter(id=>platforms[id]).sort((a,b)=>platforms[b].titles-platforms[a].titles);
@@ -206,5 +209,5 @@ async function start() {
   else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 start().catch(() => {
-  $("#date").textContent = "Snapshot unavailable. Open the site through the preview server and check the manifest.";
+  $("#date").textContent = "Snapshot unavailable. Serve the repository root over HTTP and check the manifest.";
 });

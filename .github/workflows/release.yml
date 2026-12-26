@@ -1,4 +1,4 @@
-name: Publish private catalog
+name: Publish verified catalog
 on:
   push:
     branches:
@@ -8,7 +8,11 @@ permissions:
   contents: write
 jobs:
   deliver:
-    if: github.event.repository.private && github.repository == 'redwolf966/Watcher-Data'
+    if: >-
+      github.event_name == 'push' && !github.event.deleted &&
+      github.repository == 'redwolf966/Watcher-Data' &&
+      github.repository_id == '1512841115' && github.repository_owner_id == '69345654' &&
+      github.actor_id == github.repository_owner_id && github.triggering_actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,10 +26,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          private() {
-            test "$(gh api "repos/$GITHUB_REPOSITORY" --jq 'select(.private and .visibility=="private") | .id')" = "$(cat "$GITHUB_WORKSPACE/.repository-id")"
+          [[ "$GITHUB_REF_NAME" =~ ^watcher-(upload|probe)-[a-f0-9]{24}$ ]]
+          test "$GITHUB_REPOSITORY" = redwolf966/Watcher-Data
+          test "$GITHUB_ACTOR_ID" = 69345654
+          test "$(cat "$GITHUB_WORKSPACE/.repository-id")" = 1512841115
+          repository_check() {
+            test "$(gh api "repos/$GITHUB_REPOSITORY" --jq 'select(.id==1512841115 and .owner.id==69345654 and .full_name=="redwolf966/Watcher-Data" and .fork==false and .archived==false and ((.visibility=="private" and .private==true) or (.visibility=="public" and .private==false))) | .id')" = "$(cat "$GITHUB_WORKSPACE/.repository-id")"
           }
-          private
+          repository_check
           if [[ "$GITHUB_REF_NAME" == watcher-upload-* ]]; then
             target=$(git rev-parse HEAD^)
             cd .assets
@@ -35,6 +43,8 @@ jobs:
             [[ "$tag" =~ ^[0-9]{4}-W[0-9]{2}-[a-f0-9]{12}$ ]]
             # Check references to unchanged files in earlier releases.
             while read -r source name sha; do
+              [[ "$source" =~ ^[0-9]{4}-W[0-9]{2}-[a-f0-9]{12}$ ]]
+              [[ "$name" =~ ^watcher-[a-z]+-[a-z.]+\.gz$ && "$sha" =~ ^[a-f0-9]{64}$ ]]
               [[ "$source" == "$tag" ]] && continue
               test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$source" --jq ".assets[] | select(.name==\"$name\") | .digest")" = "sha256:$sha"
             done < <(jq -r '.platforms[].files[] | [.version,.name,.sha256] | @tsv' manifest.json)
@@ -49,12 +59,13 @@ jobs:
             out=$(mktemp -d)
             gh release download "$tag" -D "$out"
             cmp SHA256SUMS "$out/SHA256SUMS"
+            diff <(ls -A .) <(ls -A "$out")
             (cd "$out" && sha256sum --strict -c SHA256SUMS)
-            private
+            repository_check
             if [[ "$draft" == true ]]; then
               gh release edit "$tag" --draft=false --latest
             fi
             test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$target"
           fi
-          private
+          repository_check
           gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/ok-$GITHUB_REF_NAME" -f sha="$GITHUB_SHA" --silent

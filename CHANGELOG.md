@@ -8,5 +8,6 @@
 - SQLite tables for works, seasons and episode associations.
 - Incremental replacement records for platforms with a previous snapshot.
 - Checksums, freshness indicators and a reader with verified rollback.
+- Anonymous access to public releases and optional authentication for restricted releases.
 
 For record-level history, follow the [incremental update guide](docs/incremental-updates.md).

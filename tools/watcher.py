@@ -12,7 +12,9 @@ import shutil
 import sys
 import tempfile
 from http.client import HTTPException
-from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 import zlib
 
 REPO = "redwolf966/Watcher-Data"
@@ -30,20 +32,39 @@ def component(value):
     return value
 
 
+class ReleaseRedirects(HTTPRedirectHandler):
+    """Follow signed asset redirects over HTTPS without forwarding API credentials."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        url = urlsplit(newurl)
+        if url.scheme != "https" or not url.hostname or url.username is not None:
+            raise Invalid("Unsafe release redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+urlopen = build_opener(ReleaseRedirects()).open
+
+
 def request(endpoint, binary=False):
-    token = os.getenv("GITHUB_TOKEN")
-    if not token:
-        raise Invalid("Set GITHUB_TOKEN with read access or use --manifest")
     accept = "application/octet-stream" if binary else "application/vnd.github+json"
     req = Request(API + endpoint, headers={"Accept": accept})
-    # A signed storage redirect must never receive this credential.
-    req.add_unredirected_header("Authorization", "Bearer " + token)
-    return urlopen(req, timeout=60)
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        req.add_unredirected_header("Authorization", "Bearer " + token)
+    try:
+        return urlopen(req, timeout=60)
+    except HTTPError as exc:
+        exc.close()
+        if exc.code in (401, 403, 404, 429):
+            raise Invalid(f"Release request failed (HTTP {exc.code}). Check the tag, "
+                          "repository access and API limits. Restricted releases need "
+                          "GITHUB_TOKEN with read access.") from None
+        raise Invalid(f"Release request failed (HTTP {exc.code})") from None
 
 
 class Release:
     def __init__(self, args):
-        self.local = args.manifest
+        self.local = args.manifest.resolve(strict=True) if args.manifest else None
         self.assets = {}
         if self.local:
             doc = json.loads(self.local.read_bytes())
