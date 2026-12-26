@@ -7,7 +7,7 @@ const names = {
   amazon: ["Prime Video", "PV", "#c7aaed"],
   tod: ["TOD", "T", "#ff9681"]
 };
-const formats = {full:"Full catalog", index:"Title index", sqlite:"SQLite database", changes:"Change log"};
+const formats = {texts:"Titles and descriptions", arabic:"Arabic candidates", full:"Full catalog", index:"Title index", sqlite:"SQLite database", changes:"Change log"};
 let local = false;
 const number = n => Number.isSafeInteger(n) ? n.toLocaleString("en-US") : "—";
 const date = value => value && Number.isFinite(Date.parse(value)) ?

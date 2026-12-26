@@ -72,7 +72,7 @@
       "properties": {
         "name": {
           "type": "string",
-          "pattern": "^watcher-[a-z]+-(?:(?:full|index|changes)\\.jsonl|data\\.db)\\.gz$"
+          "pattern": "^watcher-[a-z]+-(?:(?:full|index|changes|texts|arabic)\\.jsonl|data\\.db)\\.gz$"
         },
         "version": {
           "$ref": "#/$defs/tag"
@@ -207,6 +207,8 @@
             "index"
           ],
           "properties": {
+            "texts": {"$ref": "#/$defs/asset"},
+            "arabic": {"$ref": "#/$defs/asset"},
             "full": {
               "$ref": "#/$defs/asset"
             },

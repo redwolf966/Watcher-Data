@@ -34,7 +34,7 @@
         "titles": {
           "type": "object",
           "patternProperties": {
-            "^[a-z]{2,3}$": {
+            "^[a-z]{2,3}(?:-(?:[A-Z]{2}|[0-9]{3}))?$": {
               "type": [
                 "string",
                 "null"

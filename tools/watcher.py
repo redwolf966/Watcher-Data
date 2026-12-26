@@ -274,7 +274,7 @@ def main(argv=None):
         single = command in {"download", "verify"}
         sub.add_argument("--out", type=Path, default=Path("downloads" if single else "data"))
         if single:
-            sub.add_argument("--kind", choices=("full", "index", "sqlite", "changes"), default="full")
+            sub.add_argument("--kind", choices=("full", "index", "sqlite", "changes", "texts", "arabic"), default="full")
         if single or command == "sync":
             source = sub.add_mutually_exclusive_group()
             source.add_argument("--manifest", type=Path, help="Use local files only")

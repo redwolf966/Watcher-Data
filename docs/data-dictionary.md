@@ -1,5 +1,7 @@
 # Data dictionary
 
+For work, season and episode titles and descriptions, start with [feeds.json](../feeds.json). Follow the **texts** links for all observed locales or **arabic** for filtered Arabic candidates. Compact indexes contain no episode text. [Field guide](../docs/texts.md) · [Verified reader](../examples/texts.py) · [Schema](../schemas/text.schema.json)
+
 All text files use UTF-8. Parse each decompressed JSON Lines record independently. The repository's `platforms/<platform>/index.json` holds a JSON array of those compact index records. Read the platform from the surrounding path or manifest when using an index.
 
 ## Manifest

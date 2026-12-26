@@ -1,5 +1,7 @@
 # Read a release
 
+For work, season and episode titles and descriptions, start with [feeds.json](../feeds.json). Follow the **texts** links for all observed locales or **arabic** for filtered Arabic candidates. Compact indexes contain no episode text. [Field guide](../docs/texts.md) · [Verified reader](../examples/texts.py) · [Schema](../schemas/text.schema.json)
+
 Run these commands from the repository root with Python 3.12 on a POSIX filesystem that supports advisory locks and symbolic links. The tool uses the standard library.
 
 Leave `GITHUB_TOKEN` unset for anonymous downloads of public releases. For restricted releases, supply a token with repository contents read access in the process environment. Keep credentials out of command arguments and files. The reader sends the token only on direct API requests and drops it on redirects.

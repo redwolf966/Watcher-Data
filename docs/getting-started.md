@@ -1,5 +1,7 @@
 # Getting started
 
+For work, season and episode titles and descriptions, start with [feeds.json](../feeds.json). Follow the **texts** links for all observed locales or **arabic** for filtered Arabic candidates. Compact indexes contain no episode text. [Field guide](../docs/texts.md) · [Verified reader](../examples/texts.py) · [Schema](../schemas/text.schema.json)
+
 Choose a key from `netflix`, `amazon`, `shahid`, `starzplay` or `tod`. For browsing, [the repository indexes](../platforms/) are JSON arrays. To get details, use the standard-library reader with Python 3.12 and POSIX file locks and symbolic links.
 
 ## Get a local copy

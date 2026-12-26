@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Watcher text observation",
+  "type": "object",
+  "required": ["platform", "workId", "level", "seasonId", "seasonNumber", "episodeId", "episodeNumber", "type", "year", "listed", "textPartial"],
+  "properties": {
+    "platform": {"enum": ["amazon", "netflix", "shahid", "starzplay", "tod"]},
+    "workId": {"type": "string", "minLength": 1},
+    "level": {"enum": ["work", "season", "episode"]},
+    "type": {"type": "string"},
+    "year": {"type": ["integer", "string", "null"]},
+    "listed": {"type": ["boolean", "null"]},
+    "textPartial": {"type": "boolean"},
+    "seasonId": {"type": ["string", "null"]},
+    "seasonNumber": {"type": ["string", "integer", "null"]},
+    "episodeId": {"type": ["string", "null"]},
+    "episodeNumber": {"type": ["string", "integer", "null"]},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "titles": {"type": "object", "additionalProperties": {"type":"string"}},
+    "descriptions": {"type": "object", "additionalProperties": {"type":"string"}},
+    "flags": {"type": "object", "additionalProperties": {"type":"array","items":{"type":"string"}}}
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    {"required": ["titles","descriptions","flags"]},
+    {"anyOf": [{"required":["title"]},{"required":["description"]}]}
+  ]
+}

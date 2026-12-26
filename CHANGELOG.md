@@ -1,5 +1,7 @@
 # Release history
 
+For work, season and episode titles and descriptions, start with [feeds.json](feeds.json). Follow the **texts** links for all observed locales or **arabic** for filtered Arabic candidates. Compact indexes contain no episode text. [Field guide](docs/texts.md) · [Verified reader](examples/texts.py) · [Schema](schemas/text.schema.json)
+
 [GitHub Releases](https://github.com/redwolf966/Watcher-Data/releases) holds versioned data files. The [current manifest](manifest.json) links the collection to its previous version. Each platform reports its own comparison base and added, updated, delisted and restored counts.
 
 ## Schema version 1

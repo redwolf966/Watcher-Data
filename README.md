@@ -2,6 +2,10 @@
 
 Explore Middle East streaming catalogs from Netflix, Prime Video, Shahid, StarzPlay and TOD. Search titles across languages, trace seasons and episodes by their original numbers, and check which audio and subtitle tracks were observed.
 
+## Titles and descriptions
+
+For work, season and episode titles and descriptions, start with [feeds.json](feeds.json). Follow the **texts** links for all observed locales or **arabic** for filtered Arabic candidates. Compact indexes contain no episode text. [Field guide](docs/texts.md) · [Verified reader](examples/texts.py) · [Schema](schemas/text.schema.json)
+
 [Current manifest](manifest.json) · [Statistics](statistics.json) · [Releases](https://github.com/redwolf966/Watcher-Data/releases) · [Getting started](docs/getting-started.md) · [Data dictionary](docs/data-dictionary.md)
 
 ## Coverage
