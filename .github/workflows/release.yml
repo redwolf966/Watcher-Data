@@ -1,0 +1,60 @@
+name: Publish private catalog
+on:
+  push:
+    branches:
+      - "watcher-probe-*"
+      - "watcher-upload-*"
+permissions:
+  contents: write
+jobs:
+  deliver:
+    if: github.event.repository.private && github.repository == 'redwolf966/Watcher-Data'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify visibility and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          private() {
+            test "$(gh api "repos/$GITHUB_REPOSITORY" --jq 'select(.private and .visibility=="private") | .id')" = "$(cat "$GITHUB_WORKSPACE/.repository-id")"
+          }
+          private
+          if [[ "$GITHUB_REF_NAME" == watcher-upload-* ]]; then
+            target=$(git rev-parse HEAD^)
+            cd .assets
+            sha256sum --strict -c SHA256SUMS
+            cmp manifest.json ../manifest.json
+            tag=$(jq -er .version manifest.json)
+            [[ "$tag" =~ ^[0-9]{4}-W[0-9]{2}-[a-f0-9]{12}$ ]]
+            # Check references to unchanged files in earlier releases.
+            while read -r source name sha; do
+              [[ "$source" == "$tag" ]] && continue
+              test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$source" --jq ".assets[] | select(.name==\"$name\") | .digest")" = "sha256:$sha"
+            done < <(jq -r '.platforms[].files[] | [.version,.name,.sha256] | @tsv' manifest.json)
+            if ! gh release view "$tag" --json isDraft >/dev/null 2>&1; then
+              gh release create "$tag" --draft --target "$target" --title "Watcher Data $tag" --notes "Catalog files and checksums. Follow manifest.json for unchanged platforms."
+            fi
+            draft=$(gh release view "$tag" --json isDraft --jq .isDraft)
+            if [[ "$draft" == true ]]; then
+              test "$(gh release view "$tag" --json targetCommitish --jq .targetCommitish)" = "$target"
+              gh release upload "$tag" ./* --clobber
+            fi
+            out=$(mktemp -d)
+            gh release download "$tag" -D "$out"
+            cmp SHA256SUMS "$out/SHA256SUMS"
+            (cd "$out" && sha256sum --strict -c SHA256SUMS)
+            private
+            if [[ "$draft" == true ]]; then
+              gh release edit "$tag" --draft=false --latest
+            fi
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" = "$target"
+          fi
+          private
+          gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/ok-$GITHUB_REF_NAME" -f sha="$GITHUB_SHA" --silent
